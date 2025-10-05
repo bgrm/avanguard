@@ -1,0 +1,5 @@
+The gui version of the app shall be built with qmake.
+The batch version may be built just with cmake.
+
+The app uses the image-loading lib stb_image.h which may be found at:
+github.com/nothings/stb

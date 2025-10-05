@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>boardWindow</class>
+ <widget class="BoardWindow" name="boardWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>750</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>750</width>
+    <height>500</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Avanguard</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout" stretch="1,0,1">
+   <item>
+    <layout class="QHBoxLayout" name="horizontalTop" stretch="1,0,1">
+     <property name="leftMargin">
+      <number>30</number>
+     </property>
+     <property name="topMargin">
+      <number>10</number>
+     </property>
+     <property name="rightMargin">
+      <number>30</number>
+     </property>
+     <property name="bottomMargin">
+      <number>30</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="newBoardButton">
+       <property name="text">
+        <string>New Board</string>
+       </property>
+       <property name="fixedSize">
+        <size>
+         <width>210</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLCDNumber" name="lcdNumber">
+       <property name="midLineWidth">
+        <number>2</number>
+       </property>
+       <property name="digitCount">
+        <number>3</number>
+       </property>
+       <property name="fixedSize">
+        <size>
+         <width>120</width>
+         <height>60</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>650</width>
+       <height>300</height>
+      </size>
+     </property>
+     <widget class="QWidget" name="scrollAreaWidgetContents">
+      <layout class="QGridLayout" name="gridLayout">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalBottom" stretch="1,1,0,1">
+     <property name="leftMargin">
+      <number>30</number>
+     </property>
+     <property name="topMargin">
+      <number>30</number>
+     </property>
+     <property name="rightMargin">
+      <number>30</number>
+     </property>
+     <property name="bottomMargin">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="pushButton_markCertain">
+       <property name="text">
+        <string>Mark Certain Coins</string>
+       </property>
+       <property name="fixedSize">
+        <size>
+         <width>210</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_reset">
+       <property name="text">
+        <string>Reset Marks</string>
+       </property>
+       <property name="fixedSize">
+        <size>
+         <width>210</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_2">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QStackedWidget" name="stackedWidget">
+       <property name="fixedSize">
+        <size>
+         <width>210</width>
+         <height>30</height>
+        </size>
+       </property>
+       <widget class="QPushButton" name="pushButton_compPb">
+        <property name="text">
+         <string>Compute Probabilities</string>
+        </property>
+	<property name="fixedSize">
+         <size>
+          <width>210</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label">
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignCenter</set>
+       </property>
+        <property name="text">
+         <string>Board Completed!</string>
+        </property>
+       </widget>
+       <widget class="QProgressBar" name="progressBar">
+        <property name="textVisible">
+         <bool>false</bool>
+        </property>
+	<property name="fixedSize">
+         <size>
+          <width>210</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>BoardWindow</class>
+   <extends>QWidget</extends>
+   <header>gui/boardwindow.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>newBoardButton</sender>
+   <signal>clicked()</signal>
+   <receiver>boardWindow</receiver>
+   <slot>accept()</slot>
+  </connection>
+  <connection>
+   <sender>pushButton_markCertain</sender>
+   <signal>clicked()</signal>
+   <receiver>boardWindow</receiver>
+   <slot>markCertainCoins()</slot>
+  </connection>
+  <connection>
+   <sender>pushButton_reset</sender>
+   <signal>clicked()</signal>
+   <receiver>boardWindow</receiver>
+   <slot>resetMarks()</slot>
+  </connection>
+  <connection>
+   <sender>pushButton_compPb</sender>
+   <signal>clicked()</signal>
+   <receiver>boardWindow</receiver>
+   <slot>onComputePbbs()</slot>
+  </connection>
+ </connections>
+ <slots>
+  <slot>accept()</slot>
+  <slot>markCertainCoins()</slot>
+  <slot>resetMarks()</slot>
+  <slot>onComputePbbs()</slot>
+ </slots>
+</ui>

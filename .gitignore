@@ -1,0 +1,5 @@
+build
+*.png
+avng.pro.user
+.vscode
+stb_image.h
